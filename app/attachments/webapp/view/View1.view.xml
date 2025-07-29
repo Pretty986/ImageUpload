@@ -1,0 +1,42 @@
+<mvc:View controllerName="myupload.attachments.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:upload="sap.m.upload">
+    <Page id="page" title="Attachments">
+        <upload:UploadSet
+            id="uploadSet"
+            instantUpload="false"
+            uploadEnabled="true"
+            showIcons="true"
+            afterItemAdded="onAfterItemAdded"
+            uploadCompleted="onUploadCompleted"
+            mode="MultiSelect"
+            items="{
+                path: '/Files',
+                parameters: {
+                    $orderby: 'createdAt desc'
+                }
+            }">
+            <upload:items>
+                <upload:UploadSetItem id="_IDGenUploadSetItem"
+                    fileName="{fileName}"
+                    mediaType="{mediaType}"
+                    url="{url}"
+                    thumbnailUrl="{
+                        path: 'mediaType',
+                        formatter: '.formatThumbnailurl'
+                    }"
+                    enabledEdit="false"
+                    openPressed="onOpenPressed"
+                    removePressed="onRemovePressed">
+                    <upload:attributes>
+                        <ObjectAttribute id="_IDGenObjectAttribute1" title="Uploaded by" text="{CreatedBy}" />
+                        <ObjectAttribute id="_IDGenObjectAttribute2" title="Uploaded On" text="{CreatedAt}" />
+                        <ObjectAttribute id="_IDGenObjectAttribute3" title="File Type" text="{mediaType}" />
+                        <ObjectAttribute id="_IDGenObjectAttribute4" title="File Size" text="{size}" />
+                    </upload:attributes>
+                </upload:UploadSetItem>
+            </upload:items>
+        </upload:UploadSet>
+    </Page>
+</mvc:View>
